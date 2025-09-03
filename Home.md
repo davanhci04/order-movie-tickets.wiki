@@ -1,6 +1,6 @@
 # Movie Ticket Booking System
 ## Mục lục
-[1. Giới thiệu](##1-giới-thiệu)
+[1. Giới thiệu](#1-giới-thiệu)
 
 ## Giới thiệu về dự án
 * **Tên dự án:** Hệ thống đặt vé phim.
