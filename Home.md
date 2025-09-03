@@ -4,6 +4,12 @@
 - [Công nghệ sử dụng](#công-nghệ-sử-dụng)
 - [Phương pháp phát triển](#phương-pháp-phát-triển)
 - [Chức năng hệ thống](#chức-năng-hệ-thống)
+- [Product Backlog](#product-backlog)
+- [Sprint Backlog](#sprint-backlog)
+- [Thiết kế hệ thống](#thiết-kế-hệ-thống)
+- [Hướng dẫn cài đặt & chạy](#hướng-dẫn-cài-đặt-&-chạy)
+- [Sprint Review](#sprint-review)
+- [Demo & Kết quả](#demo-&-kết-quả)
 
 ## Giới thiệu về dự án
 * **Tên dự án:** Hệ thống đặt vé phim.
@@ -26,5 +32,11 @@
 4. **Quản lý suất chiếu:** gán phim, phòng, thời gian chiếu.
 5. **Đặt vé:** chọn phim → chọn suất chiếu → chọn ghế → thanh toán.
 6. **Quản lý vé:** xem lịch sử đặt vé, xuất vé PDF/QR code.
+## Product Backlog
+## Sprint Backlog
+## Thiết kế hệ thống
+## Hướng dẫn cài đặt & chạy
+## Sprint Review
+## Demo & Kết quả
 
 
