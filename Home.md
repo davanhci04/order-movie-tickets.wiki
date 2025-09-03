@@ -7,9 +7,9 @@
 - [Product Backlog](#product-backlog)
 - [Sprint Backlog](#sprint-backlog)
 - [Thiết kế hệ thống](#thiết-kế-hệ-thống)
-- [Hướng dẫn cài đặt & chạy](#hướng-dẫn-cài-đặt-&-chạy)
+- [Hướng dẫn cài đặt & chạy](#hướng-dẫn-cài-đặt--chạy)
 - [Sprint Review](#sprint-review)
-- [Demo & Kết quả](#demo-&-kết-quả)
+- [Demo & Kết quả](#demo--kết-quả)
 
 ## Giới thiệu về dự án
 * **Tên dự án:** Hệ thống đặt vé phim.
