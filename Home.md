@@ -1,7 +1,7 @@
 # Movie Ticket Booking System
 ## Mục lục
 [1. Giới thiệu dự án](#giới-thiệu-về-dự-án)
-[2. Công nghệ sử dụng](#gcông-nghệ-sử-dụng)
+[2. Công nghệ sử dụng](#công-nghệ-sử-dụng)
 [3. Phương pháp phát triển](#phương-pháp-phát-triển)
 [4. Chức năng hệ thống](#chức-năng-hệ-thống)
 
