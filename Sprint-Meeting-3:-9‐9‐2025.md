@@ -1,14 +1,21 @@
-## Review user stories: OK
-### Product Backlog
-* User story 5: Route
-  * What it is: Định nghĩa URL endpoint và cách ứng dụng phản hồi với từng request.
-  * Code: Code
-  * Review: Screenshot
-* User story 6: Controller
-  * What it is: Thành phần xử lý logic nghiệp vụ.
-  * Code: Code
-  * Review: Screenshot
-* User story 7: View
-  * What it is: Tầng giao diện người dùng, hiển thị dữ liệu.
-  * Code: Code
-  * Review: Screenshot
+# Product Backlog
+## User Story 5: Route
+### Khái niệm:
+* Route định nghĩa cách URL được ánh xạ đến các Controller và Action cụ thể.
+* Là cầu nối giữa URL request từ client và logic xử lý trong ứng dụng.
+### Code
+### Review
+## User Story 6: Controller
+### Khái niệm:
+* Controller là trung gian giữa Model và View.
+* Nhận request từ Route, xử lý logic, gọi Model để thao tác dữ liệu.
+* Trả về response hoặc render View.
+### Code
+### Review
+## User Story 7: View
+### Khái niệm:
+* View chịu trách nhiệm hiển thị dữ liệu cho người dùng.
+* Nhận dữ liệu từ Controller và render thành HTML, JSON, XML...
+### Code
+### Review
+
