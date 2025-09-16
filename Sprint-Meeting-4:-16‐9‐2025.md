@@ -1,8 +1,31 @@
+Khách Hàng mua vé xem phim
+
 ## User Story 8: Database
 ### Khái niệm:
-* Route định nghĩa cách URL được ánh xạ đến các Controller và Action cụ thể.
-* Là cầu nối giữa URL request từ client và logic xử lý trong ứng dụng.
+
+* Model
+
+Là một Class, là kiểu một đối tượng.
+Đối tượng được miêu tả thông qua các biến thành viên và các phương thức hoạt động
+
+Ví dụ:
+
+Khách Hàng, Vé, Phim
+
+
+
+
 ### Code
+
+```
+Class Khachhang{
+
+$fillable=['MaKhachHang', 'Hovaten', 'Diachi'];
+
+
+}
+
+```
 ### Review
 ## User Story 9: Migration
 ### Khái niệm:
