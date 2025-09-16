@@ -37,6 +37,22 @@ class Khachhang extends Model
 * Migration là cơ chế quản lý phiên bản (version control) cho schema cơ sở dữ liệu.
 * Giúp định nghĩa, thay đổi cấu trúc bảng bằng PHP thay vì thủ công SQL, đảm bảo đồng bộ giữa môi trường dev/test/prod.
 ### Code (Thực hiện Migration)
+```
+class Khachhang extends Model
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('users', function (Blueprint $table) {
+            $table->id();
+            $table->string('name');
+            $table->string('email')->unique();
+            $table->string('password');
+            $table->rememberToken();
+            $table->timestamps();
+        });
+    }
+```
 ### Review
 ## User Story 10: EloquentORM
 ### Khái niệm:
