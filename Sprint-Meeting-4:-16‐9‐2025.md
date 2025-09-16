@@ -53,7 +53,7 @@ return new class extends Migration
     }
 ```
 ### Review
-## User Story 10: EloquentORM
+## User Story 10: Eloquent ORM (Object-Relational Mapping)
 ### Khái niệm:
 * View chịu trách nhiệm hiển thị dữ liệu cho người dùng.
 * Nhận dữ liệu từ Controller và render thành HTML, JSON, XML...
