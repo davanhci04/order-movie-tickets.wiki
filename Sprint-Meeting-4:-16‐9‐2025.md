@@ -55,8 +55,7 @@ return new class extends Migration
 ### Review
 ## User Story 10: Eloquent ORM (Object-Relational Mapping)
 ### Khái niệm:
-* View chịu trách nhiệm hiển thị dữ liệu cho người dùng.
-* Nhận dữ liệu từ Controller và render thành HTML, JSON, XML...
+* Eloquent là ORM (Object-Relational Mapping) mặc định của Laravel, triển khai theo mô hình Active Record: mỗi model tương ứng một bản ghi (record) và chứa luôn logic thao tác trên chính nó.
 ### Code (Thực hiện ORM)
 ### Review
 
