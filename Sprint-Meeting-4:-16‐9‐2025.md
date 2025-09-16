@@ -17,6 +17,7 @@ Khách Hàng, Vé, Phim
 
 ### Code
 @nglthu ➜ /workspaces/freedomApp/myFreedom (main) $ php artisan make:model Khachhang
+
 Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9000 (through xdebug.client_host/xdebug.client_port).
 
    INFO  Model [app/Models/Khachhang.php] created successfully.  
