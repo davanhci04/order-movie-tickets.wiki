@@ -38,7 +38,6 @@ class Khachhang extends Model
 * Giúp định nghĩa, thay đổi cấu trúc bảng bằng PHP thay vì thủ công SQL, đảm bảo đồng bộ giữa môi trường dev/test/prod.
 ### Code (Thực hiện Migration)
 ```
-class Khachhang extends Model
 return new class extends Migration
 {
     public function up(): void
