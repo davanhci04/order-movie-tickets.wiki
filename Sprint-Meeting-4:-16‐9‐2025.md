@@ -23,12 +23,12 @@ Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:900
    INFO  Model [app/Models/Khachhang.php] created successfully.  
 
 ```
-Class Khachhang{
-
-$fillable=['MaKhachHang', 'Hovaten', 'Diachi'];
-
+class Khachhang extends Model
+{
+    public $fillable = ['MaKhachHang', 'HovaTen', 'Diachi',];
 
 }
+
 
 ```
 ### Review
