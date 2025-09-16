@@ -34,9 +34,8 @@ class Khachhang extends Model
 ### Review
 ## User Story 9: Migration
 ### Khái niệm:
-* Controller là trung gian giữa Model và View.
-* Nhận request từ Route, xử lý logic, gọi Model để thao tác dữ liệu.
-* Trả về response hoặc render View.
+* Migration là cơ chế quản lý phiên bản (version control) cho schema cơ sở dữ liệu.
+* Giúp định nghĩa, thay đổi cấu trúc bảng bằng PHP thay vì thủ công SQL, đảm bảo đồng bộ giữa môi trường dev/test/prod.
 ### Code (Thực hiện Migration)
 ### Review
 ## User Story 10: EloquentORM
