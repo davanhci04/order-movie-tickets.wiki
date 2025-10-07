@@ -1,12 +1,12 @@
 ## User Story 14: Phát triển Restful API trong Laravel
 ### Khái niệm:
-* Route định nghĩa cách URL được ánh xạ đến các Controller và Action cụ thể.
-* Là cầu nối giữa URL request từ client và logic xử lý trong ứng dụng.
+* RESTful API là kiến trúc xây dựng API dựa trên các phương thức HTTP (GET, POST, PUT, DELETE) để thực hiện CRUD.
+* Trong Laravel, RESTful API giúp trao đổi dữ liệu giữa client và server theo chuẩn JSON, dễ dàng mở rộng và tích hợp với các ứng dụng khác.
 ### Code
 ### Review
 ## User Story 15: API Controller
 ### Khái niệm:
-* Route định nghĩa cách URL được ánh xạ đến các Controller và Action cụ thể.
-* Là cầu nối giữa URL request từ client và logic xử lý trong ứng dụng.
+* API Controller trong Laravel là lớp chịu trách nhiệm xử lý các request từ client, truy cập dữ liệu qua Model và trả về response dạng JSON.
+* Giúp tách biệt rõ ràng giữa logic xử lý API và giao diện web, đảm bảo cấu trúc code gọn gàng, dễ bảo trì.
 ### Code
 ### Review
