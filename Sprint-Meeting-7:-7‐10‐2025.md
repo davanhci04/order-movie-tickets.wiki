@@ -3,6 +3,32 @@
 * RESTful API là kiến trúc xây dựng API dựa trên các phương thức HTTP (GET, POST, PUT, DELETE) để thực hiện CRUD.
 * Trong Laravel, RESTful API giúp trao đổi dữ liệu giữa client và server theo chuẩn JSON, dễ dàng mở rộng và tích hợp với các ứng dụng khác.
 ### Code
+'''
+class MovieApiController extends Controller
+{
+    /**
+     * Display a listing of movies.
+     */
+    public function index(Request $request): JsonResponse
+    {
+        $perPage = $request->get('per_page', 10);
+        $movies = Movie::with(['ratings', 'comments.user'])
+            ->orderBy('created_at', 'desc')
+            ->paginate($perPage);
+
+        return response()->json([
+            'success' => true,
+            'data' => $movies->items(),
+            'pagination' => [
+                'current_page' => $movies->currentPage(),
+                'last_page' => $movies->lastPage(),
+                'per_page' => $movies->perPage(),
+                'total' => $movies->total(),
+            ]
+        ]);
+    }
+}
+'''
 ### Review
 ## User Story 15: API Controller
 ### Khái niệm:
