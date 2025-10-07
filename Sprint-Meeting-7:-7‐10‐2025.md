@@ -15,7 +15,6 @@ class MovieApiController extends Controller
         $movies = Movie::with(['ratings', 'comments.user'])
             ->orderBy('created_at', 'desc')
             ->paginate($perPage);
-
         return response()->json([
             'success' => true,
             'data' => $movies->items(),
