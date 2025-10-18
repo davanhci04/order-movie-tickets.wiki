@@ -612,3 +612,6 @@ Bình luận phim
 * ...
 ### Review
 
+Hệ thống hiển thị danh sách phim khi truy cập `/movies`, trang sẽ hiển thị toàn bộ phim được **MovieController** cung cấp dữ liệu:
+<img width="100%" height="auto" alt="image" src="https://github.com/user-attachments/assets/50303518-18b2-41af-ab98-baa3906a5495" />
+
