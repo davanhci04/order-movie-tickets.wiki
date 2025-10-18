@@ -22,10 +22,113 @@ Hiểu tổng quan về ngôn ngữ **PHP**, nắm được **cú pháp cơ bả
   echo "Hello World!";
 ?>
 ```
-### 1.2: Cú pháp PHP
-### 1.3: Cấu trúc điều khiển
-### 1.4: Hàm
-### 1.5: Vai trò của PHP trong phát triển ứng dụng web
+
+## 1.2. Cú pháp PHP
+
+### Cấu trúc cơ bản:
+- Mã PHP được đặt trong cặp thẻ:
+```php
+<?php ... ?>
+``` 
+- Mỗi lệnh trong PHP kết thúc bằng dấu chấm phẩy (;).  
+- Có thể nhúng PHP vào trong file HTML:
+```html
+<html>
+<body>
+  <h1><?php echo "Xin chào, PHP trong HTML!"; ?></h1>
+</body>
+</html>
+``` 
+### Biến và kiểu dữ liệu:
+- Biến bắt đầu bằng ký tự $.
+- PHP là **ngôn ngữ kiểu động** – không cần khai báo kiểu trước.
+```php
+<?php
+  $ten = "Việt Anh";
+  $tuoi = 21;
+  $diem = 8.5;
+  echo "Xin chào, tôi là $ten, $tuoi tuổi, điểm trung bình: $diem";
+?>
+``` 
+
+## 1.3: Cấu trúc điều khiển
+
+### Cấu trúc rẽ nhánh:
+```php
+if ($tuoi >= 18) {
+    echo "Bạn đã đủ tuổi trưởng thành.";
+} elseif ($tuoi >= 13) {
+    echo "Bạn là thiếu niên.";
+} else {
+    echo "Bạn còn nhỏ.";
+}
+```
+### Cấu trúc lặp:
+```php
+// Vòng lặp for
+for ($i = 1; $i <= 5; $i++) {
+    echo "Số: $i <br>";
+}
+
+// Vòng lặp while
+$count = 1;
+while ($count <= 3) {
+    echo "Lặp lần thứ $count <br>";
+    $count++;
+}
+
+// Vòng lặp foreach
+$mang = ["PHP", "JavaScript", "Python"];
+foreach ($mang as $ngonngu) {
+    echo "Ngôn ngữ: $ngonngu <br>";
+}
+```
+
+## 1.4: Hàm
+
+### Khai báo và sử dụng hàm:
+```php
+<?php
+function tong($a, $b) {
+    return $a + $b;
+}
+
+echo "Tổng là: " . tong(5, 3);
+?>
+```
+### Hàm có giá trị mặc định:
+```php
+function chao($ten = "bạn") {
+    echo "Xin chào, $ten!";
+}
+
+chao();          // Kết quả: Xin chào, bạn!
+chao("Việt Anh"); // Kết quả: Xin chào, Việt Anh!
+```
+### Hàm ẩn danh và arrow function:
+```php
+$tich = fn($x, $y) => $x * $y;
+echo $tich(3, 4); // 12
+```
+
+## 1.5: Vai trò của PHP trong phát triển ứng dụng web
+
+PHP đóng vai trò là **ngôn ngữ xử lý phía máy chủ (Server-side)** trong mô hình **Client–Server.**
+
+### Vai trò chính:
+1. **Xử lý logic nghiệp vụ** (business logic).
+2. **Tương tác với cơ sở dữ liệu** (CRUD: Create, Read, Update, Delete).
+3. **Quản lý phiên làm việc (session, cookie)** của người dùng.
+4. **Sinh động nội dung web** – tạo ra HTML động thay vì trang tĩnh.
+5. **Xử lý form và xác thực dữ liệu người dùng.**
+6. **Tích hợp API, dịch vụ web, thanh toán, email, v.v.**
+
+### Ví dụ quy trình:
+1. Người dùng gửi yêu cầu qua trình duyệt (HTTP request).
+2. Máy chủ chạy mã PHP, xử lý logic và truy xuất dữ liệu.
+3. PHP trả về kết quả dưới dạng HTML, JSON hoặc XML.
+4. Trình duyệt hiển thị kết quả cho người dùng.
+
 ## User Story 2: Giới thiệu Laravel
 ### Khái niệm:
 * Controller là trung gian giữa Model và View.
