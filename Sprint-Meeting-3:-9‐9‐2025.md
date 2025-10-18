@@ -136,7 +136,7 @@ Truy cập `/login` đưa người dùng tới trang đăng nhập
 ### Code
 
 * HomeController cho Trang chủ:
-```
+```terminal
 C:\Users\vieta\OneDrive\Desktop\UniClass\webnangcao\order-movie-tickets> php artisan make:controller HomeController
 INFO  Controller [C:\Users\vieta\OneDrive\Desktop\UniClass\webnangcao\order-movie-tickets\app\Http\Controllers\HomeController.php] created successfully.
 ```
@@ -187,7 +187,7 @@ class HomeController extends Controller
 ```
 
 * MovieController cho Danh sách phim:
-```
+```terminal
 C:\Users\vieta\OneDrive\Desktop\UniClass\webnangcao\order-movie-tickets> php artisan make:controller MovieController --resource
 INFO  Controller [C:\Users\vieta\OneDrive\Desktop\UniClass\webnangcao\order-movie-tickets\app\Http\Controllers\MovieController.php] created successfully.
 ```
@@ -262,7 +262,7 @@ class MovieController extends Controller
 ```
 
 * RatingController cho chức năng đánh giá phim:
-```
+```terminal
 C:\Users\vieta\OneDrive\Desktop\UniClass\webnangcao\order-movie-tickets> php artisan make:controller RatingController
 INFO  Controller [C:\Users\vieta\OneDrive\Desktop\UniClass\webnangcao\order-movie-tickets\app\Http\Controllers\RatingController.php] created successfully.
 ```
@@ -314,7 +314,7 @@ class RatingController extends Controller
 ```
 
 * CommentController cho chức năng bình luận phim:
-```
+```terminal
 C:\Users\vieta\OneDrive\Desktop\UniClass\webnangcao\order-movie-tickets> php artisan make:controller CommentController
 INFO  Controller [C:\Users\vieta\OneDrive\Desktop\UniClass\webnangcao\order-movie-tickets\app\Http\Controllers\CommentController.php] created successfully.
 ```
@@ -449,6 +449,14 @@ class WatchlistController extends Controller
 
 ### Review
 
+Đánh giá phim thành công!
+<img width="100%" height="auto" alt="image" src="https://github.com/user-attachments/assets/5009183e-3a0d-4453-818e-a24c51728d8a" />
+
+Thêm vào danh sách phim muốn xem
+<img width="100%" height="auto" alt="image" src="https://github.com/user-attachments/assets/d19784ca-f967-452d-8cf9-5cfedb9c6f11" />
+
+Bình luận phim
+<img width="100%" height="auto" alt="image" src="https://github.com/user-attachments/assets/b8c7af9f-f47a-4ee0-a823-dac273862844" />
 
 ## User Story 7: View
 ### Khái niệm:
