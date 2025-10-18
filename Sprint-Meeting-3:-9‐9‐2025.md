@@ -465,7 +465,7 @@ Bình luận phim
 ### Code
 
 * View code của Trang chủ:
-``php
+```php
 <x-app-layout>
     {{-- Hero Carousel --}}
     @if($featuredMovies->count())
@@ -488,11 +488,9 @@ Bình luận phim
             @endforeach
         </section>
     @endif
-
     {{-- Main Content --}}
     <div class="bg-gray-50 py-12">
         <div class="max-w-7xl mx-auto px-4">
-
             {{-- Top Rated Movies --}}
             @if($topRatedMovies->count())
                 <x-movie-section 
@@ -501,7 +499,6 @@ Bình luận phim
                     badge="rating"
                 />
             @endif
-
             {{-- Recently Added --}}
             @if($recentMovies->count())
                 <x-movie-section 
@@ -510,7 +507,6 @@ Bình luận phim
                     badge="new"
                 />
             @endif
-
             {{-- Recommended Movies --}}
             @auth
                 @if($recommendedMovies->count())
@@ -532,7 +528,6 @@ Bình luận phim
     <x-slot name="header">
         <div class="flex flex-col lg:flex-row justify-between items-center space-y-4 lg:space-y-0">
             <h2 class="text-xl font-semibold text-blue-800">Danh sách Phim</h2>
-
             {{-- Ô tìm kiếm --}}
             <form action="{{ route('movies.index') }}" method="GET" class="relative w-full max-w-md">
                 @if(request('sort'))
@@ -542,7 +537,6 @@ Bình luận phim
                     class="w-full border rounded-lg px-4 py-2 pr-10">
                 <button type="submit" class="absolute right-2 top-1/2 -translate-y-1/2 text-blue-600">🔍</button>
             </form>
-
             {{-- Bộ lọc sắp xếp --}}
             <form action="{{ route('movies.index') }}" method="GET">
                 @if(request('search'))
@@ -557,7 +551,6 @@ Bình luận phim
             </form>
         </div>
     </x-slot>
-
     <div class="py-12">
         <div class="max-w-7xl mx-auto">
             <div class="mb-4 flex justify-between items-center border-b pb-3">
@@ -569,7 +562,6 @@ Bình luận phim
                     <a href="{{ route('movies.index') }}" class="text-blue-600">Xóa bộ lọc ✖</a>
                 @endif
             </div>
-
             {{-- Danh sách phim --}}
             @if($movies->count())
                 <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4">
@@ -583,14 +575,12 @@ Bình luận phim
                                     <p>🎬 {{ $movie->genre }}</p>
                                 </div>
                             </a>
-
                             {{-- Nút watchlist --}}
                             @auth
                                 <button class="absolute top-2 right-2 p-2 rounded-full text-white {{ auth()->user()->hasInWatchlist($movie->id) ? 'bg-red-500' : 'bg-blue-600' }}">
                                     {{ auth()->user()->hasInWatchlist($movie->id) ? '♥' : '+' }}
                                 </button>
                             @endauth
-
                             {{-- Hiển thị đánh giá --}}
                             @if($movie->average_rating)
                                 <span class="absolute top-2 left-2 bg-yellow-500 text-xs px-2 py-1 rounded-full text-white">
@@ -600,7 +590,6 @@ Bình luận phim
                         </div>
                     @endforeach
                 </div>
-
                 {{-- Phân trang --}}
                 <div class="mt-6">{{ $movies->links() }}</div>
             @else
@@ -616,7 +605,6 @@ Bình luận phim
             @endif
         </div>
     </div>
-
     @vite(['resources/js/app.js'])
 </x-app-layout>
 ```
