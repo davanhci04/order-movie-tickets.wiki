@@ -129,22 +129,57 @@ PHP đóng vai trò là **ngôn ngữ xử lý phía máy chủ (Server-side)** 
 3. PHP trả về kết quả dưới dạng HTML, JSON hoặc XML.
 4. Trình duyệt hiển thị kết quả cho người dùng.
 
-## User Story 2: Giới thiệu Laravel
-### Khái niệm:
-* Controller là trung gian giữa Model và View.
-* Nhận request từ Route, xử lý logic, gọi Model để thao tác dữ liệu.
-* Trả về response hoặc render View.
-### Code
-### Review
-## User Story 3: Cài đặt môi trường phát triển Laravel
-### Khái niệm:
-* View chịu trách nhiệm hiển thị dữ liệu cho người dùng.
-* Nhận dữ liệu từ Controller và render thành HTML, JSON, XML...
-### Code
-### Review
-## User Story 4: Cấu trúc code Laravel
-### Khái niệm:
-* View chịu trách nhiệm hiển thị dữ liệu cho người dùng.
-* Nhận dữ liệu từ Controller và render thành HTML, JSON, XML...
-### Code
-### Review
+# User Story 2: Giới thiệu Laravel
+
+## Mục tiêu: Trang này giúp bạn nắm tổng quan về Laravel, kiến trúc, hệ sinh thái và khi nào nên sử dụng.
+
+## Laravel là gì?
+Laravel là một framework PHP hiện đại theo kiến trúc MVC giúp xây dựng ứng dụng web nhanh chóng, bảo trì tốt, và có hệ sinh thái phong phú. Laravel nổi bật nhờ cú pháp “expressive”, tập trung vào developer experience (DX), và các công cụ tích hợp sẵn cho hầu hết nhu cầu phổ biến.
+
+## Điểm nổi bật
+- Routing đơn giản, linh hoạt
+- Eloquent ORM: làm việc với DB theo mô hình ActiveRecord, hỗ trợ quan hệ, scope, casting
+- Blade Template: engine template nhẹ, bảo mật, dễ mở rộng
+- Authentication & Authorization: sẵn sàng dùng, hỗ trợ policies/gates
+- Validation mạnh mẽ, Form Request tách biệt
+- Queue & Job: xử lý bất đồng bộ, retry, backoff
+- Events & Listeners: hướng sự kiện, tách biệt logic
+- Storage & Filesystem: local, S3, FTP… thông qua một API thống nhất
+- Caching: hỗ trợ nhiều driver (file, redis, memcached…)
+- Testing: PHPUnit/Pest tích hợp, helpers cho HTTP/Database
+- Artisan CLI: scaffold, migrate, seed, key:generate…
+
+## Kiến trúc cốt lõi
+- MVC: Model (Eloquent), View (Blade), Controller (HTTP)
+- Service Container: IoC container hỗ trợ dependency injection
+- Service Providers: khởi động dịch vụ, binding vào container
+- Middleware: xử lý trước/sau request (auth, throttle, cors…)
+- Contracts & Facades: abstraction các dịch vụ + API tiện dụng
+- Config & Environment: tách cấu hình theo `.env` và `config/*.php`
+
+## Hệ sinh thái
+- Laravel Breeze/Jetstream/Fortify: auth scaffolding
+- Laravel Sanctum/Passport: API auth (token/jwt-like hoặc OAuth2)
+- Laravel Horizon: dashboard cho queue (Redis)
+- Laravel Telescope: debug/inspect request, query, log…
+- Laravel Socialite: đăng nhập mạng xã hội
+- Livewire/Inertia: xây dựng SPA/interactive UI theo hướng server-driven
+
+## Lựa chọn phiên bản
+- Dùng bản mới nhất ổn định (LTS nếu bạn cần vòng đời hỗ trợ dài)
+- Kiểm tra yêu cầu PHP (ví dụ: Laravel 11 yêu cầu PHP 8.2+)
+- Theo dõi changelog để biết breaking changes
+
+## Thuật ngữ quan trọng
+- Artisan: CLI của Laravel (`php artisan`)
+- Eloquent: ORM của Laravel
+- Migration/Seeder/Factory: quản lý schema, dữ liệu mẫu
+- Facade: lớp tĩnh “giả” đại diện cho service trong container
+- Policy/Gate: phân quyền
+- Job/Queue: tác vụ nền
+- Resource: chuẩn hóa output API
+- Form Request: validate đầu vào tách khỏi controller
+
+# User Story 3: Cài đặt môi trường phát triển Laravel
+
+# User Story 4: Cấu trúc code Laravel
