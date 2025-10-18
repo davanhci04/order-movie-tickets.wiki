@@ -114,12 +114,14 @@ Route::middleware('auth')->group(function () {
 ```
 ### Review
 
+Khi truy cập route `/` chương trình sẽ chuyển người dùng tới trang chính:
 <img src="https://github.com/user-attachments/assets/deb98b38-dfe0-4540-8c19-26fd7e64fc38" 
      alt="Trang chính"
      style="max-width:100%; height:auto; border-radius:8px; display:block; margin:auto;" />
 
+Truy cập `/login` đưa người dùng tới trang đăng nhập
 <img src="https://github.com/user-attachments/assets/c58478f1-0220-445a-830a-5958c632afa3" 
-     alt="Trang quản trị"
+     alt="Trang đăng nhập"
      style="max-width:100%; height:auto; border-radius:8px; display:block; margin:auto;" />
 
 
