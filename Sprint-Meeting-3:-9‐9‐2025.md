@@ -463,5 +463,164 @@ Bình luận phim
 * View chịu trách nhiệm hiển thị dữ liệu cho người dùng.
 * Nhận dữ liệu từ Controller và render thành HTML, JSON, XML...
 ### Code
+
+* View code của Trang chủ:
+``php
+<x-app-layout>
+    {{-- Hero Carousel --}}
+    @if($featuredMovies->count())
+        <section id="heroCarousel" class="relative bg-gray-900 overflow-hidden">
+            @foreach($featuredMovies as $i => $movie)
+                <div class="carousel-slide {{ $i==0?'active':'' }}">
+                    <img src="{{ $movie->poster_url ?? '' }}" class="absolute inset-0 w-full h-full object-cover" />
+                    <div class="absolute inset-0 bg-gradient-to-r from-black/80 to-transparent"></div>
+                    <div class="relative z-10 px-8 py-24">
+                        <h1 class="text-5xl font-bold text-white">{{ $movie->title }}</h1>
+                        <p class="text-gray-100 mb-6">{{ Str::limit($movie->description,200) }}</p>
+                        <a href="{{ route('movies.show',$movie) }}" class="btn-primary">Xem Chi Tiết</a>
+                        @auth
+                            <button onclick="toggleWatchlist({{ $movie->id }})" class="btn-watchlist">
+                                {{ auth()->user()->hasInWatchlist($movie->id)?'✓':'+' }}
+                            </button>
+                        @endauth
+                    </div>
+                </div>
+            @endforeach
+        </section>
+    @endif
+
+    {{-- Main Content --}}
+    <div class="bg-gray-50 py-12">
+        <div class="max-w-7xl mx-auto px-4">
+
+            {{-- Top Rated Movies --}}
+            @if($topRatedMovies->count())
+                <x-movie-section 
+                    title="Phim Được Đánh Giá Cao" 
+                    :movies="$topRatedMovies->take(8)" 
+                    badge="rating"
+                />
+            @endif
+
+            {{-- Recently Added --}}
+            @if($recentMovies->count())
+                <x-movie-section 
+                    title="Phim Mới Phát Hành" 
+                    :movies="$recentMovies->take(8)" 
+                    badge="new"
+                />
+            @endif
+
+            {{-- Recommended Movies --}}
+            @auth
+                @if($recommendedMovies->count())
+                    <x-movie-section 
+                        title="Gợi Ý Theo Sở Thích" 
+                        :movies="$recommendedMovies->take(8)"
+                        badge="recommend"
+                    />
+                @endif
+            @endauth
+        </div>
+    </div>
+</x-app-layout>
+```
+
+* View code trang danh sách phim
+```php
+<x-app-layout>
+    <x-slot name="header">
+        <div class="flex flex-col lg:flex-row justify-between items-center space-y-4 lg:space-y-0">
+            <h2 class="text-xl font-semibold text-blue-800">Danh sách Phim</h2>
+
+            {{-- Ô tìm kiếm --}}
+            <form action="{{ route('movies.index') }}" method="GET" class="relative w-full max-w-md">
+                @if(request('sort'))
+                    <input type="hidden" name="sort" value="{{ request('sort') }}">
+                @endif
+                <input type="text" name="search" value="{{ request('search') }}" placeholder="Tìm kiếm phim..."
+                    class="w-full border rounded-lg px-4 py-2 pr-10">
+                <button type="submit" class="absolute right-2 top-1/2 -translate-y-1/2 text-blue-600">🔍</button>
+            </form>
+
+            {{-- Bộ lọc sắp xếp --}}
+            <form action="{{ route('movies.index') }}" method="GET">
+                @if(request('search'))
+                    <input type="hidden" name="search" value="{{ request('search') }}">
+                @endif
+                <select name="sort" onchange="this.form.submit()" class="border rounded-lg px-3 py-2">
+                    <option value="created_desc">Mới thêm</option>
+                    <option value="title">Tên A-Z</option>
+                    <option value="rating_desc">Đánh giá cao</option>
+                    <option value="year_desc">Năm mới</option>
+                </select>
+            </form>
+        </div>
+    </x-slot>
+
+    <div class="py-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-4 flex justify-between items-center border-b pb-3">
+                <p>
+                    <strong>{{ $movies->total() }}</strong> phim
+                    @if(request('search')) cho từ khóa “{{ request('search') }}” @endif
+                </p>
+                @if(request('search') || request('sort'))
+                    <a href="{{ route('movies.index') }}" class="text-blue-600">Xóa bộ lọc ✖</a>
+                @endif
+            </div>
+
+            {{-- Danh sách phim --}}
+            @if($movies->count())
+                <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4">
+                    @foreach($movies as $movie)
+                        <div class="relative group border rounded-lg overflow-hidden">
+                            <a href="{{ route('movies.show', $movie) }}">
+                                <img src="{{ $movie->poster_url ?? '/placeholder.jpg' }}" class="w-full h-64 object-cover">
+                                <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition flex flex-col justify-end p-3 text-white">
+                                    <h3 class="font-bold">{{ $movie->title }}</h3>
+                                    <p>{{ $movie->release_year }} • {{ $movie->duration }} phút</p>
+                                    <p>🎬 {{ $movie->genre }}</p>
+                                </div>
+                            </a>
+
+                            {{-- Nút watchlist --}}
+                            @auth
+                                <button class="absolute top-2 right-2 p-2 rounded-full text-white {{ auth()->user()->hasInWatchlist($movie->id) ? 'bg-red-500' : 'bg-blue-600' }}">
+                                    {{ auth()->user()->hasInWatchlist($movie->id) ? '♥' : '+' }}
+                                </button>
+                            @endauth
+
+                            {{-- Hiển thị đánh giá --}}
+                            @if($movie->average_rating)
+                                <span class="absolute top-2 left-2 bg-yellow-500 text-xs px-2 py-1 rounded-full text-white">
+                                    ⭐ {{ number_format($movie->average_rating,1) }}
+                                </span>
+                            @endif
+                        </div>
+                    @endforeach
+                </div>
+
+                {{-- Phân trang --}}
+                <div class="mt-6">{{ $movies->links() }}</div>
+            @else
+                {{-- Trạng thái rỗng --}}
+                <div class="text-center py-16">
+                    @if(request('search'))
+                        <p>Không tìm thấy phim nào cho từ khóa “{{ request('search') }}”.</p>
+                        <a href="{{ route('movies.index') }}" class="text-blue-600">Xem tất cả phim</a>
+                    @else
+                        <p>Chưa có phim nào trong hệ thống.</p>
+                    @endif
+                </div>
+            @endif
+        </div>
+    </div>
+
+    @vite(['resources/js/app.js'])
+</x-app-layout>
+```
+
+* ...
 ### Review
 
