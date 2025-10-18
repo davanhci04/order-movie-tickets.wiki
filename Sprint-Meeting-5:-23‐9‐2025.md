@@ -265,7 +265,67 @@ class WatchlistManagementController extends Controller
 <img width="100%" height="auto" alt="image" src="https://github.com/user-attachments/assets/6a9ce223-0d26-49b5-81a9-80633337f684" />
 
 
-## User story 12: Authentication
-### Breeze
-### An toàn session
-### [User]Validation
+# User story 12: Authentication
+## Breeze + Khái niệm
+
+- Repo sử dụng Laravel Breeze cho scaffolding xác thực (thư mục views/auth và controllers trong app/Http/Controllers/Auth).
+- Cung cấp đăng ký, đăng nhập, xác minh email, quên/đặt lại mật khẩu, đổi mật khẩu, đăng xuất.
+
+## An toàn session
+
+- Regenerate session ID khi đăng nhập/đăng xuất (mặc định Breeze thực hiện trong AuthenticatedSessionController).
+- CSRF protection: middleware VerifyCsrfToken và @csrf trong form Blade.
+- Cookie bảo mật: thiết lập HttpOnly, Secure, SameSite trong config/session.php; khuyến nghị bật Secure trên môi trường HTTPS.
+- Throttle đăng nhập: sử dụng rate limiting mặc định của Laravel cho login; cân nhắc tăng cường với throttle middleware nếu cần.
+- Email verification: bắt buộc middleware 'verified' với các route yêu cầu (ví dụ dashboard).
+- Logout dùng POST để tránh CSRF trên GET.
+
+## [User]Validation
+- Đăng ký: xác thực tên, email unique, mật khẩu tối thiểu/confirmed (trong RegisteredUserController).
+- Đăng nhập: xác thực email, password; thông báo lỗi chung để tránh lộ thông tin tài khoản.
+- Đổi/đặt lại mật khẩu: xác thực current_password (khi đổi), token (khi reset), password confirmation.
+- Cập nhật hồ sơ: xác thực các trường cho phép (tên, email…) và xử lý re-verify khi đổi email.
+
+```php
+class ProfileController extends Controller
+{
+    public function edit(Request $request): View
+    {
+        return view('profile.edit', [
+            'user' => $request->user(),
+        ]);
+    }
+
+    public function update(ProfileUpdateRequest $request): RedirectResponse
+    {
+        $request->user()->fill($request->validated());
+
+        if ($request->user()->isDirty('email')) {
+            $request->user()->email_verified_at = null;
+        }
+
+        $request->user()->save();
+
+        return Redirect::route('profile.edit')->with('status', 'profile-updated');
+    }
+
+    public function destroy(Request $request): RedirectResponse
+    {
+        $request->validateWithBag('userDeletion', [
+            'password' => ['required', 'current_password'],
+        ]);
+
+        $user = $request->user();
+
+        Auth::logout();
+
+        $user->delete();
+
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return Redirect::to('/');
+    }
+}
+```
+- Gợi ý: tách rules sang Form Request (ví dụ: StoreMovieRequest, UpdateMovieRequest, UpdateProfileRequest) để controller mỏng hơn; chuẩn hóa thông báo lỗi bằng lang/messages.
