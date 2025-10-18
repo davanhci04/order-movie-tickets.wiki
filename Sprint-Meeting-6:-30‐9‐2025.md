@@ -152,8 +152,8 @@ Sau khi upload thành công, ảnh được lưu trên Cloudinary và trả về
 
 3. **Cấu hình Environment Variables**:
 
-    - Trong Railway dashboard, vào tab "Variables" của project.
-    - Thêm các biến từ `.env`:
+- Trong Railway dashboard, vào tab "Variables" của project.
+- Thêm các biến từ `.env`:
 
 ```env
 DB_CONNECTION=mysql
@@ -171,14 +171,13 @@ APP_DEBUG=false
 APP_KEY=(chạy `php artisan key:generate --show` lấy key)
 APP_URL=https://your-railway-app-url
 ```
-
-    - Railway sẽ restart app sau khi update vars.
+- Railway sẽ restart app sau khi update vars.
 
 4. **Build và Deploy**:
 
-    - Railway tự động chạy `composer install`, `php artisan migrate` (nếu cấu hình).
-    - Theo dõi logs trong tab "Logs".
-    - Nếu lỗi, check PHP version (Railway dùng PHP 8+), hoặc add `composer.json` scripts.
+- Railway tự động chạy `composer install`, `php artisan migrate` (nếu cấu hình).
+- Theo dõi logs trong tab "Logs".
+- Nếu lỗi, check PHP version (Railway dùng PHP 8+), hoặc add `composer.json` scripts.
 
 5. **Xử lý HTTPS và Proxies**:
 
