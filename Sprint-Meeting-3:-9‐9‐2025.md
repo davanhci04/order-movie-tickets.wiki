@@ -114,8 +114,14 @@ Route::middleware('auth')->group(function () {
 ```
 ### Review
 
-<img width="1915" height="968" alt="image" src="https://github.com/user-attachments/assets/deb98b38-dfe0-4540-8c19-26fd7e64fc38" />
-<img width="1914" height="962" alt="image" src="https://github.com/user-attachments/assets/c58478f1-0220-445a-830a-5958c632afa3" />
+<img src="https://github.com/user-attachments/assets/deb98b38-dfe0-4540-8c19-26fd7e64fc38" 
+     alt="Trang chính"
+     style="max-width:100%; height:auto; border-radius:8px; display:block; margin:auto;" />
+
+<img src="https://github.com/user-attachments/assets/c58478f1-0220-445a-830a-5958c632afa3" 
+     alt="Trang quản trị"
+     style="max-width:100%; height:auto; border-radius:8px; display:block; margin:auto;" />
+
 
 ## User Story 6: Controller
 ### Khái niệm:
