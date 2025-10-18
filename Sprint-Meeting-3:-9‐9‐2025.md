@@ -4,7 +4,7 @@
 * Route định nghĩa cách URL được ánh xạ đến các Controller và Action cụ thể.
 * Là cầu nối giữa URL request từ client và logic xử lý trong ứng dụng.
 * Ví dụ đơn giản:
-```
+```php
 Route::get('/hello', function() { return 'Xin chào'; });
 ```
 ### Code
