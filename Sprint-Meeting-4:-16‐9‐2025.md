@@ -278,9 +278,144 @@ C:\Users\vieta\OneDrive\Desktop\UniClass\webnangcao\order-movie-tickets> php art
 * Bảng data Movie trong MySQL
 <img width="100%" height="auto" alt="image" src="https://github.com/user-attachments/assets/49c41f0b-14a6-4cd7-83e4-ea023043ae98" />
 
-## User Story 10: Eloquent ORM (Object-Relational Mapping)
-### Khái niệm:
-* Eloquent là ORM (Object-Relational Mapping) mặc định của Laravel, triển khai theo mô hình Active Record: mỗi model tương ứng một bản ghi (record) và chứa luôn logic thao tác trên chính nó.
-### Code (Thực hiện ORM)
+# User Story 10: Eloquent ORM (Object-Relational Mapping)
+
+## Khái niệm:
+
+**Eloquent** là ORM (Object-Relational Mapping) mặc định của Laravel, triển khai theo mô hình **Active Record:**
+- Mỗi model tương ứng với một bản ghi (record) trong cơ sở dữ liệu.
+- Model không chỉ lưu trữ dữ liệu mà còn chứa logic thao tác trên chính bản ghi đó, ví dụ: tạo, đọc, cập nhật, xóa (CRUD).
+- Eloquent giúp viết code truy xuất dữ liệu ngắn gọn, rõ ràng và dễ bảo trì.
+
+## Code (Thực hiện ORM)
+
+1. Model Movie
+```php
+use Illuminate\Database\Eloquent\Model;
+
+class Movie extends Model
+{
+    protected $fillable = [
+        'title', 'description', 'poster_url', 'release_year', 
+        'genre', 'duration', 'director', 'average_rating'
+    ];
+
+    // Casting dữ liệu
+    protected $casts = [
+        'release_year' => 'integer',
+        'duration' => 'integer',
+        'average_rating' => 'decimal:2'
+    ];
+
+    // Quan hệ
+    public function ratings() { return $this->hasMany(Rating::class); }
+    public function comments() { return $this->hasMany(Comment::class); }
+    public function watchlists() { return $this->hasMany(Watchlist::class); }
+
+    // Tính trung bình điểm đánh giá
+    public function updateAverageRating()
+    {
+        $average = $this->ratings()->avg('score') ?: 0;
+        $this->update(['average_rating' => round($average, 2)]);
+    }
+}
+```
+
+2. Model User
+```php
+use Illuminate\Foundation\Auth\User as Authenticatable;
+
+class User extends Authenticatable
+{
+    protected $fillable = ['name', 'email', 'password', 'role'];
+
+    // Quan hệ
+    public function ratings() { return $this->hasMany(Rating::class); }
+    public function comments() { return $this->hasMany(Comment::class); }
+    public function watchlist() { return $this->hasMany(Watchlist::class); }
+
+    // Kiểm tra movie có trong watchlist không
+    public function hasInWatchlist($movieId)
+    {
+        return $this->watchlist()->where('movie_id', $movieId)->exists();
+    }
+}
+```
+
+3. Model Rating
+```php
+use Illuminate\Database\Eloquent\Model;
+
+class Rating extends Model
+{
+    protected $fillable = ['user_id', 'movie_id', 'score'];
+
+    public function user() { return $this->belongsTo(User::class); }
+    public function movie() { return $this->belongsTo(Movie::class); }
+
+    // Tự động cập nhật điểm trung bình khi thêm/sửa/xóa
+    protected static function booted()
+    {
+        static::saved(function ($rating) { $rating->movie->updateAverageRating(); });
+        static::deleted(function ($rating) { $rating->movie->updateAverageRating(); });
+    }
+}
+```
+
+4. Model Comment
+```php
+use Illuminate\Database\Eloquent\Model;
+
+class Comment extends Model
+{
+    protected $fillable = ['user_id', 'movie_id', 'content'];
+
+    public function user() { return $this->belongsTo(User::class); }
+    public function movie() { return $this->belongsTo(Movie::class); }
+}
+```
+
+5. Model Watchlist
+```php
+use Illuminate\Database\Eloquent\Model;
+
+class Watchlist extends Model
+{
+    protected $fillable = ['user_id', 'movie_id'];
+
+    public function user() { return $this->belongsTo(User::class); }
+    public function movie() { return $this->belongsTo(Movie::class); }
+}
+
+```
+
+6. Sử dụng Eloquent trong Controller
+```php
+// Lấy danh sách phim mới thêm, phân trang
+$movies = Movie::orderBy('created_at', 'desc')->paginate(10);
+
+// Thêm phim mới
+Movie::create([
+    'title' => 'Inception',
+    'description' => 'Một bộ phim khoa học viễn tưởng...',
+    'release_year' => 2010
+]);
+
+// Cập nhật phim
+$movie = Movie::find(1);
+$movie->update(['title' => 'Inception 2']);
+
+// Xóa phim
+$movie->delete();
+
+// Lấy tất cả comment của phim
+$comments = $movie->comments;
+
+// Kiểm tra phim có trong watchlist của user
+$inWatchlist = $user->hasInWatchlist($movie->id);
+```
+
 ### Review
 
+sơ đồ mối quan hệ Eloquent giữa các model (User, Movie, Rating, Comment, Watchlist)
+<img width="955" height="634" alt="image" src="https://github.com/user-attachments/assets/65f4ee24-ae9b-43a2-9189-3ef9de09d506" />
