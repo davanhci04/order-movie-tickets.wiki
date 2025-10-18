@@ -417,5 +417,5 @@ $inWatchlist = $user->hasInWatchlist($movie->id);
 
 ### Review
 
-sơ đồ mối quan hệ Eloquent giữa các model (User, Movie, Rating, Comment, Watchlist)
-<img width="955" height="634" alt="image" src="https://github.com/user-attachments/assets/65f4ee24-ae9b-43a2-9189-3ef9de09d506" />
+Sơ đồ mối quan hệ Eloquent giữa các model (User, Movie, Rating, Comment, Watchlist)
+<img width="80%" height="auto" alt="image" src="https://github.com/user-attachments/assets/65f4ee24-ae9b-43a2-9189-3ef9de09d506" />
