@@ -136,8 +136,8 @@ Truy cập `/login` đưa người dùng tới trang đăng nhập
 ### Code
 
 * HomeController cho Trang chủ:
-C:\Users\vieta\OneDrive\Desktop\UniClass\webnangcao\order-movie-tickets> php artisan make:controller HomeController
-INFO  Controller [C:\Users\vieta\OneDrive\Desktop\UniClass\webnangcao\order-movie-tickets\app\Http\Controllers\HomeController.php] created successfully.
+```C:\Users\vieta\OneDrive\Desktop\UniClass\webnangcao\order-movie-tickets> php artisan make:controller HomeController
+INFO  Controller [C:\Users\vieta\OneDrive\Desktop\UniClass\webnangcao\order-movie-tickets\app\Http\Controllers\HomeController.php] created successfully.```
 ```php
 class HomeController extends Controller
 {
