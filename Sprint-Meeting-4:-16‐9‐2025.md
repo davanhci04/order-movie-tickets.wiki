@@ -1,35 +1,47 @@
-Khách Hàng mua vé xem phim
+# User Story 8: Database
 
-## User Story 8: Database
-### Khái niệm:
+## Database Model là gì?
+là một lớp (class) dùng để tương tác với bảng dữ liệu trong cơ sở dữ liệu (database). Mỗi model thường ánh xạ tới **một bảng** trong database, giúp lập trình viên:
 
-* Model
+- Thực hiện các truy vấn (SELECT, INSERT, UPDATE, DELETE) một cách dễ dàng mà không cần viết SQL thủ công.
+- Quản lý **quan hệ** giữa các bảng (ví dụ: one-to-many, many-to-many, belongsTo...).
+- Định nghĩa các **quy ước đặc biệt** như: tên bảng, khóa chính, timestamp.
+- Tách biệt rõ ràng giữa **business logic** và **cấu trúc dữ liệu**, giúp mã nguồn dễ bảo trì.
 
-Là một Class, là kiểu một đối tượng.
-Đối tượng được miêu tả thông qua các biến thành viên và các phương thức hoạt động
-
-Ví dụ:
-
-Khách Hàng, Vé, Phim
-
-
-
-
-### Code
-@nglthu ➜ /workspaces/freedomApp/myFreedom (main) $ php artisan make:model Khachhang
-
-Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9000 (through xdebug.client_host/xdebug.client_port).
-
-   INFO  Model [app/Models/Khachhang.php] created successfully.  
-
+### Model 1: User
+```terminal
+PS C:\Users\vieta\OneDrive\Desktop\UniClass\webnangcao\order-movie-tickets> php artisan make:model User
+INFO  Model [C:\Users\vieta\OneDrive\Desktop\UniClass\webnangcao\order-movie-tickets\app\Models\User.php] created successfully.
 ```
-class Khachhang extends Model
-{
-    public $fillable = ['MaKhachHang', 'HovaTen', 'Diachi',];
-
-}
-
-
+```php
+```
+### Model 2: Movie
+```terminal
+PS C:\Users\vieta\OneDrive\Desktop\UniClass\webnangcao\order-movie-tickets> php artisan make:model Movie
+INFO  Model [C:\Users\vieta\OneDrive\Desktop\UniClass\webnangcao\order-movie-tickets\app\Models\Movie.php] created successfully.
+```
+```php
+```
+### Model 3: Rating
+```terminal
+PS C:\Users\vieta\OneDrive\Desktop\UniClass\webnangcao\order-movie-tickets> php artisan make:model Rating
+INFO  Model [C:\Users\vieta\OneDrive\Desktop\UniClass\webnangcao\order-movie-tickets\app\Models\Rating.php] created successfully.
+```
+```php
+```
+### Model 4: Comment
+```terminal
+PS C:\Users\vieta\OneDrive\Desktop\UniClass\webnangcao\order-movie-tickets> php artisan make:model Comment
+INFO  Model [C:\Users\vieta\OneDrive\Desktop\UniClass\webnangcao\order-movie-tickets\app\Models\Comment.php] created successfully.
+```
+```php
+```
+### Model 5: Watchlist
+```terminal
+PS C:\Users\vieta\OneDrive\Desktop\UniClass\webnangcao\order-movie-tickets> php artisan make:model Watchlist
+INFO  Model [C:\Users\vieta\OneDrive\Desktop\UniClass\webnangcao\order-movie-tickets\app\Models\Watchlist.php] created successfully.
+```
+```php
 ```
 ### Review
 ## User Story 9: Migration
