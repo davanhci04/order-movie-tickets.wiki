@@ -260,6 +260,16 @@ return new class extends Migration
 };
 ```
 
+```terminal
+C:\Users\vieta\OneDrive\Desktop\UniClass\webnangcao\order-movie-tickets> php artisan migrate
+
+   INFO  Running migrations.
+
+  2025_09_27_145252_create_movies_table ............................................................................................... 70.27ms DONE
+  2025_09_27_145345_create_ratings_table ............................................................................................. 154.33ms DONE
+  2025_09_27_145357_create_comments_table ............................................................................................ 106.21ms DONE
+```
+
 ### Review
 
 * Bảng data User trong MySQL
