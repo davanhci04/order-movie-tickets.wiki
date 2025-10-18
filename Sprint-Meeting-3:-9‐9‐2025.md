@@ -136,6 +136,8 @@ Truy cập `/login` đưa người dùng tới trang đăng nhập
 ### Code
 
 * HomeController cho Trang chủ:
+- C:\Users\vieta\OneDrive\Desktop\UniClass\webnangcao\order-movie-tickets> php artisan make:controller HomeController
+   INFO  Controller [C:\Users\vieta\OneDrive\Desktop\UniClass\webnangcao\order-movie-tickets\app\Http\Controllers\HomeController.php] created successfully.
 ```php
 class HomeController extends Controller
 {
@@ -183,6 +185,8 @@ class HomeController extends Controller
 ```
 
 * MovieController cho Danh sách phim:
+- C:\Users\vieta\OneDrive\Desktop\UniClass\webnangcao\order-movie-tickets> php artisan make:controller MovieController --resource
+   INFO  Controller [C:\Users\vieta\OneDrive\Desktop\UniClass\webnangcao\order-movie-tickets\app\Http\Controllers\MovieController.php] created successfully.
 ```php
 class MovieController extends Controller
 {
@@ -426,7 +430,10 @@ class WatchlistController extends Controller
     }
 }
 ```
+
 ### Review
+
+
 ## User Story 7: View
 ### Khái niệm:
 * View chịu trách nhiệm hiển thị dữ liệu cho người dùng.
