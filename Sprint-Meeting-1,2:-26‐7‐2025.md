@@ -131,12 +131,13 @@ PHP đóng vai trò là **ngôn ngữ xử lý phía máy chủ (Server-side)** 
 
 # User Story 2: Giới thiệu Laravel
 
-## Mục tiêu: Trang này giúp bạn nắm tổng quan về Laravel, kiến trúc, hệ sinh thái và khi nào nên sử dụng.
+## Mục tiêu: 
+Trang này giúp bạn nắm tổng quan về Laravel, kiến trúc, hệ sinh thái và khi nào nên sử dụng.
 
 ## Laravel là gì?
 Laravel là một framework PHP hiện đại theo kiến trúc MVC giúp xây dựng ứng dụng web nhanh chóng, bảo trì tốt, và có hệ sinh thái phong phú. Laravel nổi bật nhờ cú pháp “expressive”, tập trung vào developer experience (DX), và các công cụ tích hợp sẵn cho hầu hết nhu cầu phổ biến.
 
-## Điểm nổi bật
+### Điểm nổi bật
 - Routing đơn giản, linh hoạt
 - Eloquent ORM: làm việc với DB theo mô hình ActiveRecord, hỗ trợ quan hệ, scope, casting
 - Blade Template: engine template nhẹ, bảo mật, dễ mở rộng
@@ -149,7 +150,7 @@ Laravel là một framework PHP hiện đại theo kiến trúc MVC giúp xây d
 - Testing: PHPUnit/Pest tích hợp, helpers cho HTTP/Database
 - Artisan CLI: scaffold, migrate, seed, key:generate…
 
-## Kiến trúc cốt lõi
+### Kiến trúc cốt lõi
 - MVC: Model (Eloquent), View (Blade), Controller (HTTP)
 - Service Container: IoC container hỗ trợ dependency injection
 - Service Providers: khởi động dịch vụ, binding vào container
@@ -157,7 +158,7 @@ Laravel là một framework PHP hiện đại theo kiến trúc MVC giúp xây d
 - Contracts & Facades: abstraction các dịch vụ + API tiện dụng
 - Config & Environment: tách cấu hình theo `.env` và `config/*.php`
 
-## Hệ sinh thái
+### Hệ sinh thái
 - Laravel Breeze/Jetstream/Fortify: auth scaffolding
 - Laravel Sanctum/Passport: API auth (token/jwt-like hoặc OAuth2)
 - Laravel Horizon: dashboard cho queue (Redis)
@@ -165,12 +166,12 @@ Laravel là một framework PHP hiện đại theo kiến trúc MVC giúp xây d
 - Laravel Socialite: đăng nhập mạng xã hội
 - Livewire/Inertia: xây dựng SPA/interactive UI theo hướng server-driven
 
-## Lựa chọn phiên bản
+### Lựa chọn phiên bản
 - Dùng bản mới nhất ổn định (LTS nếu bạn cần vòng đời hỗ trợ dài)
 - Kiểm tra yêu cầu PHP (ví dụ: Laravel 11 yêu cầu PHP 8.2+)
 - Theo dõi changelog để biết breaking changes
 
-## Thuật ngữ quan trọng
+### Thuật ngữ quan trọng
 - Artisan: CLI của Laravel (`php artisan`)
 - Eloquent: ORM của Laravel
 - Migration/Seeder/Factory: quản lý schema, dữ liệu mẫu
