@@ -331,6 +331,312 @@ php artisan config:clear && php artisan cache:clear
 - `storage:link` tạo symlink thành công
 - Log ghi vào `storage/logs/laravel.log`
 
-Xem thêm: [Giới thiệu Laravel](./01-gioi-thieu-laravel.md), [Cấu trúc code Laravel](./03-cau-truc-code-laravel.md)
-
 # User Story 4: Cấu trúc code Laravel
+
+## Mục tiêu:
+Hiểu thư mục, luồng xử lý request, các thành phần chính, và gợi ý tổ chức code dễ bảo trì.
+
+## Tổng quan thư mục
+- app/
+  - Http/
+    - Controllers/: Controller xử lý request
+    - Middleware/: Lọc request/response
+    - Requests/: Form Request để validate
+  - Models/: Eloquent models
+  - Policies/, Providers/, Jobs/, Events/, Listeners/, Notifications/
+- bootstrap/: bootstrapping, cache framework
+- config/: file cấu hình theo component
+- database/
+  - migrations/, seeders/, factories/
+- public/: entrypoint web (index.php), assets build
+- resources/
+  - views/ (Blade), js/, css/, lang/
+- routes/
+  - web.php (route web), api.php (API), console.php (CLI), channels.php (broadcast)
+- storage/
+  - app/, framework/, logs/
+- tests/
+  - Feature/, Unit/
+- vendor/: dependencies (Composer)
+
+## Luồng request
+Client -> routes (web/api) -> middleware -> controller -> service (nếu có) -> model/DB -> response (view/json)
+- Validation nên tách sang Form Request
+- Dùng Route Model Binding để lấy model theo ID/slug
+- Trả về View (Blade) hoặc JSON (API Resource)
+
+## Routes
+- web.php: session, cookies, CSRF
+- api.php: stateless, thường prefix /api
+Ví dụ:
+```php
+// routes/web.php
+use App\Http\Controllers\PostController;
+
+Route::get('/', fn () => view('welcome'));
+Route::resource('posts', PostController::class);
+
+// routes/api.php
+use App\Http\Controllers\Api\PostApiController;
+
+Route::apiResource('posts', PostApiController::class);
+```
+
+Route Model Binding:
+```php
+// routes/web.php
+Route::get('/posts/{post}', [PostController::class, 'show']);
+```
+```php
+// app/Http/Controllers/PostController.php
+public function show(\App\Models\Post $post) {
+    return view('posts.show', compact('post'));
+}
+```
+
+## Controller, Form Request, Validation
+Tách validation khỏi controller:
+```php
+// app/Http/Requests/StorePostRequest.php
+class StorePostRequest extends FormRequest {
+    public function rules() {
+        return [
+            'title' => ['required','string','max:255'],
+            'body'  => ['required','string'],
+        ];
+    }
+}
+```
+```php
+// app/Http/Controllers/PostController.php
+public function store(StorePostRequest $request) {
+    $post = Post::create($request->validated());
+    return redirect()->route('posts.show', $post);
+}
+```
+
+## Models & Eloquent
+Model đại diện bảng, định nghĩa fillable, cast, quan hệ:
+```php
+// app/Models/Post.php
+class Post extends Model {
+    protected $fillable = ['title','body','user_id'];
+
+    public function author() {
+        return $this->belongsTo(User::class, 'user_id');
+    }
+
+    public function comments() {
+        return $this->hasMany(Comment::class);
+    }
+}
+```
+
+Scopes & accessor/mutator:
+```php
+public function scopePublished($query) {
+    return $query->whereNotNull('published_at');
+}
+
+protected function title(): Attribute {
+    return Attribute::make(
+        get: fn ($value) => ucfirst($value),
+    );
+}
+```
+
+## Migration/Seeder/Factory
+- Migration: thay đổi schema có thể versioning
+- Seeder: đổ dữ liệu mẫu
+- Factory: tạo dữ liệu giả cho test/seeding
+
+Ví dụ migration:
+```php
+// database/migrations/xxxx_xx_xx_create_posts_table.php
+Schema::create('posts', function (Blueprint $table) {
+    $table->id();
+    $table->foreignId('user_id')->constrained()->cascadeOnDelete();
+    $table->string('title');
+    $table->text('body');
+    $table->timestamp('published_at')->nullable();
+    $table->timestamps();
+});
+```
+
+## Blade & Views
+Blade giúp tái sử dụng layout, component:
+```php
+// resources/views/layouts/app.blade.php
+<!doctype html>
+<html>
+  <head>
+    <title>@yield('title','App')</title>
+    @vite(['resources/js/app.js','resources/css/app.css'])
+  </head>
+  <body>
+    @include('partials.nav')
+    <main class="container">
+      @yield('content')
+    </main>
+  </body>
+</html>
+```
+```php
+// resources/views/posts/index.blade.php
+@extends('layouts.app')
+
+@section('title','Danh sách bài viết')
+
+@section('content')
+  <h1>Bài viết</h1>
+  @foreach($posts as $post)
+    <a href="{{ route('posts.show',$post) }}">{{ $post->title }}</a>
+  @endforeach
+@endsection
+```
+
+## Service Layer & Repository (tuỳ chọn)
+Khi logic phức tạp, tạo lớp service để:
+- Gom logic nghiệp vụ
+- Dễ test hơn controller
+Ví dụ:
+```php
+// app/Services/PostService.php
+class PostService {
+    public function publish(Post $post): Post {
+        $post->update(['published_at' => now()]);
+        event(new PostPublished($post));
+        return $post;
+    }
+}
+```
+
+## Events, Listeners, Jobs, Queue
+- Events tách biệt “cái gì xảy ra” khỏi “xử lý thế nào”
+- Jobs đẩy vào queue để xử lý nền
+
+Ví dụ:
+```php
+// app/Events/PostPublished.php
+class PostPublished {
+    public function __construct(public Post $post) {}
+}
+```
+```php
+// app/Listeners/NotifySubscribers.php
+class NotifySubscribers {
+    public function handle(PostPublished $event) {
+        dispatch(new SendPostNotification($event->post));
+    }
+}
+```
+```php
+// app/Jobs/SendPostNotification.php
+class SendPostNotification implements ShouldQueue {
+    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
+
+    public function __construct(public Post $post) {}
+
+    public function handle() {
+        // gửi email/notification
+    }
+}
+```
+
+## Authorization: Policies & Gates
+- Gate: check quyền mức hành động
+- Policy: gắn với model, tổ chức quyền mạch lạc
+
+Ví dụ Policy:
+```php
+// app/Policies/PostPolicy.php
+class PostPolicy {
+    public function update(User $user, Post $post): bool {
+        return $user->id === $post->user_id;
+    }
+}
+```
+Đăng ký trong `AuthServiceProvider` hoặc auto-discover.
+
+## API Resources
+Chuẩn hoá JSON response cho API:
+```php
+// app/Http/Resources/PostResource.php
+class PostResource extends JsonResource {
+    public function toArray($request) {
+        return [
+            'id' => $this->id,
+            'title' => $this->title,
+            'author' => new UserResource($this->author),
+            'published_at' => optional($this->published_at)->toIso8601String(),
+        ];
+    }
+}
+```
+
+## Config & Env
+- Cấu hình trong `config/*.php`, đọc từ `.env`
+- Cache config cho production:
+```bash
+php artisan config:cache
+php artisan route:cache
+php artisan view:cache
+```
+
+## Logging & Caching
+- `config/logging.php`, log ra file, stderr, stack, daily…
+- Cache drivers: file, redis, memcached…
+```php
+Cache::remember('posts.home', 600, fn () => Post::published()->latest()->take(10)->get());
+```
+
+## Testing
+- tests/Feature: test luồng end-to-end
+- tests/Unit: test đơn vị
+- DatabaseMigrations/RefreshDatabase trait để quản lý DB trong test
+```php
+public function test_guest_can_view_posts_index(): void {
+    $posts = Post::factory()->count(3)->create();
+    $this->get('/posts')->assertOk()->assertSee($posts[0]->title);
+}
+```
+
+## Tổ chức theo domain (gợi ý)
+Khi lớn dần, nhóm code theo bối cảnh nghiệp vụ:
+- app/Domain/Post/
+  - Models, Policies, Services, Actions, DTOs
+- app/Http/Controllers/Post/
+- routes/post.php (load trong RouteServiceProvider)
+
+## Quy ước & Best Practices
+- Tuân thủ PSR-12, đặt tên rõ nghĩa
+- Tránh “fat controller”, đẩy vào Service/Action
+- Sử dụng Form Request cho validation
+- Eager load quan hệ để tránh N+1
+- Dùng DTO/Resource cho API output
+- Bọc truy cập external API trong lớp riêng (Adapter)
+- Viết test cho logic quan trọng
+- Sử dụng env khác nhau: local, staging, production
+- Sử dụng queue cho tác vụ nặng/IO
+
+## Ví dụ mini: Tạo bài viết
+Route:
+```php
+Route::post('/posts', [PostController::class, 'store'])->name('posts.store');
+```
+Form Request:
+```php
+class StorePostRequest extends FormRequest {
+    public function rules() {
+        return ['title'=>'required','body'=>'required'];
+    }
+}
+```
+Controller:
+```php
+public function store(StorePostRequest $request, PostService $service) {
+    $post = Post::create($request->validated() + ['user_id'=>auth()->id()]);
+    $service->publish($post);
+    return redirect()->route('posts.show', $post)->with('status','Đã tạo & publish!');
+}
+```
