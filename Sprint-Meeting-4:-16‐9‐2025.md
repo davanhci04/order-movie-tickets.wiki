@@ -9,45 +9,19 @@ là một lớp (class) dùng để tương tác với bảng dữ liệu trong 
 - Tách biệt rõ ràng giữa **business logic** và **cấu trúc dữ liệu**, giúp mã nguồn dễ bảo trì.
 
 ### Model 1: User
-```terminal
-PS C:\Users\vieta\OneDrive\Desktop\UniClass\webnangcao\order-movie-tickets> php artisan make:model User
-INFO  Model [C:\Users\vieta\OneDrive\Desktop\UniClass\webnangcao\order-movie-tickets\app\Models\User.php] created successfully.
-```
+Được tạo thông qua Breeze.
 ```php
 class User extends Authenticatable
 {
-    /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory, Notifiable;
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var list<string>
-     */
+
     protected $fillable = [
-        'name',
-        'email',
-        'password',
-        'role',
-        'phone',
-        'birth_date',
-        'gender',
+        'name', 'email', 'password', 'role',
+        'phone', 'birth_date', 'gender'
     ];
 
-    /**
-     * The attributes that should be hidden for serialization.
-     *
-     * @var list<string>
-     */
-    protected $hidden = [
-        'password',
-        'remember_token',
-    ];
+    protected $hidden = ['password', 'remember_token'];
 
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
     protected function casts(): array
     {
         return [
@@ -56,44 +30,27 @@ class User extends Authenticatable
             'birth_date' => 'date',
         ];
     }
-    // Check if user is admin
-    public function isAdmin(): bool
-    {
-        return $this->role === 'admin';
-    }
-    // Check if user is regular user
-    public function isUser(): bool
-    {
-        return $this->role === 'user';
-    }
-    //  User's movie ratings
-    public function ratings()
-    {
-        return $this->hasMany(Rating::class);
-    }
-    // User's movie comments
-    public function comments()
-    {
-        return $this->hasMany(Comment::class);
-    }
-    // User's watchlist
-    public function watchlist()
-    {
-        return $this->hasMany(Watchlist::class);
-    }
-    // Movies in user's watchlist
-    public function watchlistMovies()
-    {
+
+    // Phân quyền
+    public function isAdmin(): bool { return $this->role === 'admin'; }
+    public function isUser(): bool  { return $this->role === 'user'; }
+
+    // Quan hệ với các bảng khác
+    public function ratings()        { return $this->hasMany(Rating::class); }
+    public function comments()       { return $this->hasMany(Comment::class); }
+    public function watchlist()      { return $this->hasMany(Watchlist::class); }
+    public function watchlistMovies(){ 
         return $this->belongsToMany(Movie::class, 'watchlists')
-            ->withTimestamps()
-            ->withPivot('created_at', 'updated_at');
+                    ->withTimestamps()
+                    ->withPivot('created_at', 'updated_at');
     }
-    // Check if movie is in user's watchlist
-    public function hasInWatchlist($movieId): bool
-    {
+
+    // Kiểm tra phim có trong watchlist không
+    public function hasInWatchlist($movieId): bool {
         return $this->watchlist()->where('movie_id', $movieId)->exists();
     }
 }
+
 ```
 ### Model 2: Movie
 ```terminal
@@ -101,6 +58,40 @@ PS C:\Users\vieta\OneDrive\Desktop\UniClass\webnangcao\order-movie-tickets> php 
 INFO  Model [C:\Users\vieta\OneDrive\Desktop\UniClass\webnangcao\order-movie-tickets\app\Models\Movie.php] created successfully.
 ```
 ```php
+class Movie extends Model
+{
+    protected $fillable = [
+        'title', 'description', 'poster_url', 'release_year',
+        'genre', 'duration', 'director', 'average_rating'
+    ];
+
+    protected $casts = [
+        'release_year' => 'integer',
+        'duration' => 'integer',
+        'average_rating' => 'decimal:2'
+    ];
+
+    // Quan hệ 1-n với Rating, Comment, Watchlist
+    public function ratings()   { return $this->hasMany(Rating::class); }
+    public function comments()  { return $this->hasMany(Comment::class); }
+    public function watchlists(){ return $this->hasMany(Watchlist::class); }
+
+    // Người dùng đã thêm phim vào watchlist
+    public function watchlistUsers() {
+        return $this->belongsToMany(User::class, 'watchlists');
+    }
+
+    // Cập nhật điểm trung bình
+    public function updateAverageRating() {
+        $avg = $this->ratings()->avg('score') ?: 0;
+        $this->update(['average_rating' => round($avg, 2)]);
+    }
+
+    // Lấy đánh giá của người dùng cụ thể
+    public function getUserRating($userId) {
+        return $this->ratings()->where('user_id', $userId)->first();
+    }
+}
 ```
 ### Model 3: Rating
 ```terminal
@@ -108,6 +99,24 @@ PS C:\Users\vieta\OneDrive\Desktop\UniClass\webnangcao\order-movie-tickets> php 
 INFO  Model [C:\Users\vieta\OneDrive\Desktop\UniClass\webnangcao\order-movie-tickets\app\Models\Rating.php] created successfully.
 ```
 ```php
+class Rating extends Model
+{
+    use HasFactory;
+
+    protected $fillable = ['user_id', 'movie_id', 'score'];
+    protected $casts = ['score' => 'integer'];
+
+    // Quan hệ ngược với User và Movie
+    public function user()  { return $this->belongsTo(User::class); }
+    public function movie() { return $this->belongsTo(Movie::class); }
+
+    // Tự động cập nhật điểm trung bình phim khi thêm/xóa đánh giá
+    protected static function booted()
+    {
+        static::saved(fn($rating) => $rating->movie->updateAverageRating());
+        static::deleted(fn($rating) => $rating->movie->updateAverageRating());
+    }
+}
 ```
 ### Model 4: Comment
 ```terminal
@@ -115,6 +124,17 @@ PS C:\Users\vieta\OneDrive\Desktop\UniClass\webnangcao\order-movie-tickets> php 
 INFO  Model [C:\Users\vieta\OneDrive\Desktop\UniClass\webnangcao\order-movie-tickets\app\Models\Comment.php] created successfully.
 ```
 ```php
+class Comment extends Model
+{
+    use HasFactory;
+
+    protected $fillable = ['user_id', 'movie_id', 'content'];
+
+    // Quan hệ ngược với User và Movie
+    public function user()  { return $this->belongsTo(User::class); }
+    public function movie() { return $this->belongsTo(Movie::class); }
+}
+
 ```
 ### Model 5: Watchlist
 ```terminal
@@ -122,6 +142,23 @@ PS C:\Users\vieta\OneDrive\Desktop\UniClass\webnangcao\order-movie-tickets> php 
 INFO  Model [C:\Users\vieta\OneDrive\Desktop\UniClass\webnangcao\order-movie-tickets\app\Models\Watchlist.php] created successfully.
 ```
 ```php
+class Watchlist extends Model
+{
+    protected $fillable = ['user_id', 'movie_id'];
+
+    // Quan hệ với User
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    // Quan hệ với Movie
+    public function movie(): BelongsTo
+    {
+        return $this->belongsTo(Movie::class);
+    }
+}
+
 ```
 ### Review
 ## User Story 9: Migration
