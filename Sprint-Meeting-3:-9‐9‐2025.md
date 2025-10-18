@@ -187,8 +187,10 @@ class HomeController extends Controller
 ```
 
 * MovieController cho Danh sách phim:
+```
 C:\Users\vieta\OneDrive\Desktop\UniClass\webnangcao\order-movie-tickets> php artisan make:controller MovieController --resource
 INFO  Controller [C:\Users\vieta\OneDrive\Desktop\UniClass\webnangcao\order-movie-tickets\app\Http\Controllers\MovieController.php] created successfully.
+```
 ```php
 class MovieController extends Controller
 {
@@ -260,6 +262,10 @@ class MovieController extends Controller
 ```
 
 * RatingController cho chức năng đánh giá phim:
+```
+C:\Users\vieta\OneDrive\Desktop\UniClass\webnangcao\order-movie-tickets> php artisan make:controller RatingController
+INFO  Controller [C:\Users\vieta\OneDrive\Desktop\UniClass\webnangcao\order-movie-tickets\app\Http\Controllers\RatingController.php] created successfully.
+```
 ```php
 class RatingController extends Controller
 {
@@ -308,6 +314,10 @@ class RatingController extends Controller
 ```
 
 * CommentController cho chức năng bình luận phim:
+```
+C:\Users\vieta\OneDrive\Desktop\UniClass\webnangcao\order-movie-tickets> php artisan make:controller CommentController
+INFO  Controller [C:\Users\vieta\OneDrive\Desktop\UniClass\webnangcao\order-movie-tickets\app\Http\Controllers\CommentController.php] created successfully.
+```
 ```php
 class CommentController extends Controller
 {
@@ -354,6 +364,10 @@ class CommentController extends Controller
 ```
 
 * WatchlistController cho danh sách phim muốn xem:
+```terminal
+C:\Users\vieta\OneDrive\Desktop\UniClass\webnangcao\order-movie-tickets> php artisan make:controller WatchlistController
+INFO  Controller [C:\Users\vieta\OneDrive\Desktop\UniClass\webnangcao\order-movie-tickets\app\Http\Controllers\WatchlistController.php] created successfully.
+```
 ```php
 class WatchlistController extends Controller
 {
