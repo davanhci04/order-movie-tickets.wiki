@@ -160,28 +160,114 @@ class Watchlist extends Model
 }
 
 ```
-### Review
-## User Story 9: Migration
-### Khái niệm:
+
+# User Story 9: Migration
+## Khái niệm:
 * Migration là cơ chế quản lý phiên bản (version control) cho schema cơ sở dữ liệu.
 * Giúp định nghĩa, thay đổi cấu trúc bảng bằng PHP thay vì thủ công SQL, đảm bảo đồng bộ giữa môi trường dev/test/prod.
-### Code (Thực hiện Migration)
-```
+## Code (Thực hiện Migration)
+
+* Tạo bảng Movie
+```php
 return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('users', function (Blueprint $table) {
+        Schema::create('movies', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
-            $table->string('email')->unique();
-            $table->string('password');
-            $table->rememberToken();
+            $table->string('title');
+            $table->text('description');
+            $table->string('poster_url')->nullable();
+            $table->integer('release_year');
+            $table->string('genre')->nullable();
+            $table->integer('duration')->nullable(); // in minutes
+            $table->string('director')->nullable();
+            $table->decimal('average_rating', 4, 2)->default(0);
             $table->timestamps();
         });
     }
+    public function down(): void
+    {
+        Schema::dropIfExists('movies');
+    }
+};
 ```
+
+* Tạo bảng Rating
+```php
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('ratings', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('user_id')->constrained()->onDelete('cascade');
+            $table->foreignId('movie_id')->constrained()->onDelete('cascade');
+            $table->integer('score'); // 1-10
+            $table->timestamps();
+            // Ensure one user can only rate one movie once
+            $table->unique(['user_id', 'movie_id']);
+        });
+    }
+    public function down(): void
+    {
+        Schema::dropIfExists('ratings');
+    }
+};
+```
+
+* Tạo bảng Comment
+```php
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('comments', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('user_id')->constrained()->onDelete('cascade');
+            $table->foreignId('movie_id')->constrained()->onDelete('cascade');
+            $table->text('content');
+            $table->timestamps();
+        });
+    }
+    public function down(): void
+    {
+        Schema::dropIfExists('comments');
+    }
+};
+```
+
+* Tạo bảng Watchlist
+```php
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('watchlists', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('user_id')->constrained()->onDelete('cascade');
+            $table->foreignId('movie_id')->constrained()->onDelete('cascade');
+            $table->timestamps();
+            
+            // Đảm bảo một user không thể thêm cùng một phim vào watchlist 2 lần
+            $table->unique(['user_id', 'movie_id']);
+        });
+    }
+    public function down(): void
+    {
+        Schema::dropIfExists('watchlists');
+    }
+};
+```
+
 ### Review
+
+* Bảng data User trong MySQL
+<img width="100%" height="auto" alt="image" src="https://github.com/user-attachments/assets/f4622a0e-adf8-4eaa-b7b4-92aefe726740" />
+
+* Bảng data Movie trong MySQL
+<img width="100%" height="auto" alt="image" src="https://github.com/user-attachments/assets/49c41f0b-14a6-4cd7-83e4-ea023043ae98" />
+
 ## User Story 10: Eloquent ORM (Object-Relational Mapping)
 ### Khái niệm:
 * Eloquent là ORM (Object-Relational Mapping) mặc định của Laravel, triển khai theo mô hình Active Record: mỗi model tương ứng một bản ghi (record) và chứa luôn logic thao tác trên chính nó.
