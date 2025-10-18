@@ -19,8 +19,8 @@ Hiểu tổng quan về ngôn ngữ **PHP**, nắm được **cú pháp cơ bả
 ### Ví dụ đầu tiên:
 ```php
 <?php
-  echo "Xin chào thế giới PHP!";
-?>
+  echo "Hello World!";
+?>```
 ### 1.2: Cú pháp PHP
 ### 1.3: Cấu trúc điều khiển
 ### 1.4: Hàm
