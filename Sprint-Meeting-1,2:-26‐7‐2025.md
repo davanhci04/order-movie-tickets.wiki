@@ -183,4 +183,154 @@ Laravel là một framework PHP hiện đại theo kiến trúc MVC giúp xây d
 
 # User Story 3: Cài đặt môi trường phát triển Laravel
 
+## Mục tiêu: 
+Thiết lập nhanh môi trường dev để chạy được ứng dụng Laravel trên máy bạn theo 2 hướng:
+- Native (PHP/Composer/Node)
+- Docker (Laravel Sail)
+
+## Yêu cầu hệ thống
+- PHP: phiên bản phù hợp với bản Laravel (khuyến nghị PHP 8.2+)
+  - Extensions thường dùng: OpenSSL, PDO, Mbstring, Tokenizer, XML, Ctype, JSON, BCMath, Fileinfo
+- Composer: https://getcomposer.org/
+- Node.js & npm: dùng cho Vite (build assets)
+- Database: MySQL/MariaDB, PostgreSQL, SQLite, SQL Server (tùy chọn)
+- Git
+- Tùy chọn: Docker Desktop (nếu dùng Laravel Sail)
+
+Kiểm tra nhanh:
+```bash
+php -v
+composer -V
+node -v && npm -v
+```
+
+## Cách 1: Dùng Laravel Sail (Docker)
+Phù hợp khi không muốn cài PHP/DB cục bộ hoặc muốn môi trường đồng nhất.
+
+1) Tạo project:
+```bash
+curl -s https://laravel.build/my-app | bash
+cd my-app
+```
+
+2) Khởi động dịch vụ:
+```bash
+./vendor/bin/sail up -d
+```
+
+3) Cấu hình môi trường:
+- Mặc định `.env` đã được tạo từ `.env.example`
+- Cập nhật `APP_NAME`, `APP_URL` (thường là `http://localhost`)
+- DB dùng service trong docker-compose (`DB_HOST=mysql`, `DB_PASSWORD=password` theo mặc định của Sail)
+
+4) Sinh APP_KEY, migrate, seed:
+```bash
+./vendor/bin/sail php artisan key:generate
+./vendor/bin/sail php artisan migrate --seed
+```
+
+5) Chạy app và assets:
+- App: http://localhost
+- Vite:
+```bash
+./vendor/bin/sail npm install
+./vendor/bin/sail npm run dev
+```
+
+6) Liên kết storage:
+```bash
+./vendor/bin/sail php artisan storage:link
+```
+
+Dừng dịch vụ:
+```bash
+./vendor/bin/sail down
+```
+
+## Cách 2: Cài native (không Docker)
+Phù hợp khi bạn đã có PHP/DB cục bộ.
+
+1) Tạo project:
+- Qua Composer:
+```bash
+composer create-project laravel/laravel my-app
+cd my-app
+```
+- Hoặc Laravel Installer:
+```bash
+composer global require laravel/installer
+laravel new my-app
+cd my-app
+```
+
+2) Cấu hình `.env`:
+- Tạo `.env` từ `.env.example` (nếu chưa có):
+```bash
+cp .env.example .env
+```
+- Cập nhật:
+  - `APP_NAME`, `APP_URL=http://localhost:8000`
+  - Kết nối DB:
+    - MySQL: `DB_CONNECTION=mysql`, `DB_HOST=127.0.0.1`, `DB_PORT=3306`, `DB_DATABASE=laravel`, `DB_USERNAME=root`, `DB_PASSWORD=...`
+    - PostgreSQL: `DB_CONNECTION=pgsql`, `DB_PORT=5432`, …
+    - SQLite: tạo file `database/database.sqlite` và set `DB_CONNECTION=sqlite`
+
+3) Sinh APP_KEY:
+```bash
+php artisan key:generate
+```
+
+4) Migrate & Seed:
+```bash
+php artisan migrate --seed
+```
+
+5) Chạy server dev:
+```bash
+php artisan serve
+# Truy cập: http://127.0.0.1:8000
+```
+
+6) Cài & chạy Vite:
+```bash
+npm install
+npm run dev
+```
+
+7) Liên kết storage:
+```bash
+php artisan storage:link
+```
+
+## Gợi ý cấu hình Web Server (tuỳ chọn)
+- Nginx/Apache trỏ DocumentRoot tới thư mục `public/`
+- Bật HTTPS cục bộ (mkcert/valet) cho trải nghiệm gần môi trường production
+
+## Xdebug (tuỳ chọn)
+- Cài extension Xdebug theo OS
+- Cấu hình `xdebug.client_host`, `xdebug.mode=debug,develop` trong `php.ini`
+- Tích hợp IDE (VS Code/PhpStorm) để debug breakpoints
+
+## Troubleshooting
+- Composer memory limit:
+```bash
+COMPOSER_MEMORY_LIMIT=-1 composer update
+```
+- Lỗi OpenSSL/SSL: cập nhật CA, PHP cURL
+- Lỗi PDO: cài extension pdo_mysql/pdo_pgsql
+- Cổng 80/8000 bận: đổi port hoặc tắt tiến trình chiếm dụng
+- `.env` không đọc: đảm bảo file tồn tại, cache config đã xoá:
+```bash
+php artisan config:clear && php artisan cache:clear
+```
+
+## Checklist xác nhận
+- Truy cập trang chủ app OK
+- `php artisan migrate` chạy thành công
+- `npm run dev` build assets OK và hiển thị giao diện
+- `storage:link` tạo symlink thành công
+- Log ghi vào `storage/logs/laravel.log`
+
+Xem thêm: [Giới thiệu Laravel](./01-gioi-thieu-laravel.md), [Cấu trúc code Laravel](./03-cau-truc-code-laravel.md)
+
 # User Story 4: Cấu trúc code Laravel
