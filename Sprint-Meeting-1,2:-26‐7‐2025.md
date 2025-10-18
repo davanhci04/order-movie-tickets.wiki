@@ -1,4 +1,6 @@
-## User Story 1: Giới thiệu PHP
+# User Story 1: Giới thiệu PHP
+## Mục tiêu
+Hiểu tổng quan về ngôn ngữ **PHP**, nắm được **cú pháp cơ bản**, **cấu trúc điều khiển**, **hàm**, và **vai trò của PHP trong phát triển ứng dụng web**.
 ### 1.1: Giới thiệu PHP
 ### 1.2: Cú pháp PHP
 ### 1.3: Cấu trúc điều khiển
